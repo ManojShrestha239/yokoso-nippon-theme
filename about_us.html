@@ -1,5 +1,4 @@
 <!doctype html>
-
 <html class="light scroll-smooth" lang="en">
 
 <head>
@@ -12,214 +11,30 @@
   <link href="shared.css" rel="stylesheet" />
   <link href="https://fonts.googleapis.com" rel="preconnect" />
   <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
-  <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400..700&amp;display=swap"
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400..700&display=swap"
     rel="stylesheet" />
   <link
-    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
     rel="stylesheet" />
-  <script id="tailwind-config">
-    tailwind.config = {
-      darkMode: "class",
-      theme: {
-        extend: {
-          colors: {
-            "on-secondary": "#ffffff",
-            "surface-variant": "#e3e2e6",
-            "tertiary-fixed-dim": "#6ddd81",
-            "on-error-container": "#93000a",
-            "surface-container-high": "#e9e7eb",
-            "on-tertiary-fixed": "#002108",
-            "primary-fixed-dim": "#a9c7ff",
-            "on-primary-fixed": "#001b3d",
-            background: "#faf9fd",
-            outline: "#737781",
-            "surface-dim": "#dbd9dd",
-            "on-surface": "#1a1b1e",
-            "secondary-fixed-dim": "#adc6ff",
-            tertiary: "#003311",
-            "surface-bright": "#faf9fd",
-            "primary-container": "#004080",
-            "on-surface-variant": "#424750",
-            "on-secondary-fixed": "#001a41",
-            "outline-variant": "#c3c6d2",
-            error: "#ba1a1a",
-            "on-error": "#ffffff",
-            "surface-tint": "#305ea0",
-            "surface-container-highest": "#e3e2e6",
-            "on-primary-fixed-variant": "#0e4686",
-            "primary-fixed": "#d6e3ff",
-            "on-tertiary-container": "#52c36a",
-            "on-primary-container": "#83aef5",
-            secondary: "#005ac1",
-            "inverse-primary": "#a9c7ff",
-            "on-secondary-fixed-variant": "#004494",
-            primary: "#002a58",
-            "on-tertiary-fixed-variant": "#005320",
-            "on-secondary-container": "#00285c",
-            "secondary-fixed": "#d8e2ff",
-            "surface-container-low": "#f4f3f7",
-            surface: "#faf9fd",
-            "tertiary-fixed": "#89fa9b",
-            "surface-container-lowest": "#ffffff",
-            "on-background": "#1a1b1e",
-            "secondary-container": "#4d8efe",
-            "error-container": "#ffdad6",
-            "inverse-surface": "#2f3033",
-            "surface-container": "#efedf1",
-            "inverse-on-surface": "#f1f0f4",
-            "on-primary": "#ffffff",
-            "tertiary-container": "#004c1c",
-            "on-tertiary": "#ffffff",
-          },
-          borderRadius: {
-            DEFAULT: "0.25rem",
-            lg: "0.5rem",
-            xl: "0.75rem",
-            full: "9999px",
-          },
-          spacing: {
-            "stack-md": "24px",
-            "stack-lg": "48px",
-            "margin-tablet": "32px",
-            "margin-mobile": "16px",
-            "margin-desktop": "64px",
-            base: "8px",
-            "stack-sm": "12px",
-            gutter: "24px",
-          },
-          fontFamily: {
-            "body-md": ["Roboto Flex"],
-            "label-sm": ["Roboto Flex"],
-            "display-lg": ["Roboto Flex"],
-            "label-lg": ["Roboto Flex"],
-            "headline-lg-mobile": ["Roboto Flex"],
-            "headline-lg": ["Roboto Flex"],
-            "body-lg": ["Roboto Flex"],
-            "title-lg": ["Roboto Flex"],
-          },
-          fontSize: {
-            "body-md": [
-              "14px",
-              {
-                lineHeight: "20px",
-                letterSpacing: "0.25px",
-                fontWeight: "400",
-              },
-            ],
-            "label-sm": [
-              "11px",
-              {
-                lineHeight: "16px",
-                letterSpacing: "0.5px",
-                fontWeight: "500",
-              },
-            ],
-            "display-lg": [
-              "57px",
-              {
-                lineHeight: "64px",
-                letterSpacing: "-0.25px",
-                fontWeight: "700",
-              },
-            ],
-            "label-lg": [
-              "14px",
-              {
-                lineHeight: "20px",
-                letterSpacing: "0.1px",
-                fontWeight: "500",
-              },
-            ],
-            "headline-lg-mobile": [
-              "28px",
-              { lineHeight: "36px", fontWeight: "600" },
-            ],
-            "headline-lg": [
-              "32px",
-              { lineHeight: "40px", fontWeight: "600" },
-            ],
-            "body-lg": [
-              "16px",
-              {
-                lineHeight: "24px",
-                letterSpacing: "0.5px",
-                fontWeight: "400",
-              },
-            ],
-            "title-lg": ["22px", { lineHeight: "28px", fontWeight: "500" }],
-          },
-        },
-      },
-    };
-  </script>
-  <style>
-    .material-symbols-outlined {
-      font-variation-settings:
-        "FILL" 0,
-        "wght" 400,
-        "GRAD" 0,
-        "opsz" 24;
-    }
-
-    @keyframes reveal {
-      from {
-        opacity: 0;
-        transform: translateY(20px);
-      }
-
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    .reveal-on-scroll {
-      opacity: 0;
-      transition:
-        opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
-        transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .reveal-on-scroll.active {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .reveal-hidden {
-      transform: translateY(30px);
-    }
-
-    /* Micro-interactions for buttons */
-    .btn-hover {
-      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-
-    .btn-hover:hover {
-      transform: translateY(-2px);
-    }
-
-    .btn-hover:active {
-      transform: translateY(0);
-    }
-  </style>
+  <script src="tailwind-config.js"></script>
 </head>
 
-<body class="bg-background text-on-background font-body-md antialiased min-h-screen flex flex-col">
+<body class="bg-background text-on-background font-body-md antialiased min-h-screen min-h-[100dvh] flex flex-col">
   <!-- Header injected by components.js -->
   <div id="site-header"></div>
   <!-- Main Content -->
   <main class="flex-grow">
     <!-- Hero Section -->
-    <section class="w-full px-margin-mobile md:px-margin-desktop max-w-7xl mx-auto py-stack-lg md:py-24 wave-divider">
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter items-center">
-        <div class="space-y-6 reveal-blur pr-0 lg:pr-12">
+    <section class="w-[min(100%-clamp(2rem,5vw,8rem),80rem)] mx-auto section-gap wave-divider">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+        <div class="space-y-5 sm:space-y-6 reveal-blur pr-0 lg:pr-8 xl:pr-12">
           <div
             class="inline-flex items-center gap-2 bg-secondary-fixed text-on-secondary-fixed-variant px-4 py-2 rounded-full font-label-sm text-label-sm animate-pulse-soft w-max reveal-blur stagger-1">
             <span class="material-symbols-outlined text-[16px]">school</span>
             Empowering Nepali Students
           </div>
           <h1
-            class="font-headline-lg-mobile md:font-display-lg text-headline-lg-mobile md:text-display-lg text-on-surface leading-tight font-bold text-shimmer reveal-blur stagger-2">
+            class="font-display-lg text-display-lg text-on-surface leading-tight font-bold text-shimmer reveal-blur stagger-2">
             Guiding Your Journey to Excellence in Japan.
           </h1>
           <p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl reveal-blur stagger-3">
@@ -230,7 +45,7 @@
           </p>
         </div>
         <div
-          class="relative h-[400px] md:h-[500px] rounded-[24px] overflow-hidden shadow-md group reveal-scale stagger-3 mt-8 lg:mt-0" data-parallax="0.2">
+          class="relative aspect-[4/3] lg:aspect-auto lg:h-[min(500px,60vh)] rounded-[24px] overflow-hidden shadow-md group reveal-scale stagger-3 mt-6 lg:mt-0" data-parallax="0.2">
           <img alt="Japanese landscape"
             class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
             src="https://lh3.googleusercontent.com/aida-public/AB6AXuBj66ZDbrv07wEBYCeLgFGnQyOlTUNwfJoDGygN2GRmezcXTtYA-LO4dJm-Ze34cFbMXKrzWGIULMGtM8AfR3_jZDSqL4nqnfW7DZu6gsPxQ6NQsZYBKPuJvrqbO08eALR0MgTorLBVf7NfK5vqlxmDsnKsgKsrpw9JozGpX_rRr5V4x6KFnstaNDH-5A0_l1RyQx26bkpwSfE4ql6nm8bi1V4g1qz19xc2xSpaW_Oy9vKeTJaz45dzZyL9cCPvEOhEna8bO2SlUiI1" />
@@ -241,8 +56,8 @@
       </div>
     </section>
     <!-- Our Story (Bento Grid) -->
-    <section class="w-full bg-surface-container-low py-stack-lg md:py-24 overflow-hidden">
-      <div class="px-margin-mobile md:px-margin-desktop max-w-7xl mx-auto space-y-stack-lg">
+    <section class="w-full bg-surface-container-low section-gap overflow-hidden">
+      <div class="w-[min(100%-clamp(2rem,5vw,8rem),80rem)] mx-auto space-y-8 sm:space-y-12">
         <div class="text-center space-y-4 max-w-2xl mx-auto reveal-blur">
           <h2 class="font-headline-lg text-headline-lg text-on-surface font-semibold text-glow">
             Our Story
@@ -252,10 +67,10 @@
             thousands of students to success.
           </p>
         </div>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
           <!-- Bento Item 1 -->
           <div
-            class="md:col-span-2 bg-surface rounded-[24px] p-8 md:p-10 shadow-sm flex flex-col justify-center min-h-[300px] hover:shadow-md transition-all duration-300 reveal-flip stagger-1 group border border-outline-variant/30 tilt-card card-shimmer gradient-border icon-hover-bounce">
+            class="md:col-span-2 bg-surface rounded-[24px] p-6 sm:p-8 lg:p-10 shadow-sm flex flex-col justify-center min-h-[250px] sm:min-h-[300px] hover:shadow-md transition-all duration-300 reveal-flip stagger-1 group border border-outline-variant/30 tilt-card card-shimmer gradient-border icon-hover-bounce">
             <div class="space-y-4">
               <span
                 class="material-symbols-outlined text-primary text-3xl transition-transform duration-300 group-hover:scale-110">history_edu</span>
@@ -272,7 +87,7 @@
           </div>
           <!-- Bento Item 2 -->
           <div
-            class="bg-primary rounded-[24px] p-8 md:p-10 shadow-sm flex flex-col justify-center text-on-primary min-h-[300px] hover:shadow-md transition-all duration-300 reveal-scale stagger-2 group glass-dark">
+            class="bg-primary rounded-[24px] p-6 sm:p-8 lg:p-10 shadow-sm flex flex-col justify-center text-on-primary min-h-[250px] sm:min-h-[300px] hover:shadow-md transition-all duration-300 reveal-scale stagger-2 group glass-dark">
             <div class="space-y-4">
               <h3
                 class="font-display-lg text-display-lg font-bold transition-transform duration-500 group-hover:scale-105 origin-left">
@@ -285,7 +100,7 @@
           </div>
           <!-- Bento Item 3 -->
           <div
-            class="bg-surface rounded-[24px] p-8 md:p-10 shadow-sm flex flex-col justify-center items-center text-center min-h-[300px] hover:shadow-md transition-all duration-300 reveal-flip stagger-3 group border border-outline-variant/30 tilt-card card-shimmer gradient-border icon-hover-spin">
+            class="bg-surface rounded-[24px] p-6 sm:p-8 lg:p-10 shadow-sm flex flex-col justify-center items-center text-center min-h-[250px] sm:min-h-[300px] hover:shadow-md transition-all duration-300 reveal-flip stagger-3 group border border-outline-variant/30 tilt-card card-shimmer gradient-border icon-hover-spin">
             <span
               class="material-symbols-outlined text-secondary text-4xl mb-4 transition-all duration-300 group-hover:scale-110"
               style="font-variation-settings: &quot;FILL&quot; 1">handshake</span>
@@ -299,12 +114,12 @@
           </div>
           <!-- Bento Item 4 -->
           <div
-            class="md:col-span-2 bg-surface rounded-[24px] overflow-hidden shadow-sm relative min-h-[300px] reveal-scale stagger-4 group" data-parallax="0.15">
+            class="md:col-span-2 bg-surface rounded-[24px] overflow-hidden shadow-sm relative min-h-[250px] sm:min-h-[300px] reveal-scale stagger-4 group" data-parallax="0.15">
             <img alt="Students studying"
               class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
               src="https://lh3.googleusercontent.com/aida-public/AB6AXuAezRkclIU43KTvSCYek2ta1JhhY5w9H_cflzIEpD8uQmh9rR-zdaEZEtZLz3R2Va-5zXcRO1KsTRD2ixQu-5lgq2L7dqy5KiAqJat-5Hws3axjuk3wgXHB-7P9e3LF5BpyNHIMNw9d_044e4rr5Vd0PfMf_-l29xCDCxS-Qar5WMQFxo7Be-a2fZRYzqEHXUgMZ5lpcXGhd_M6aNHgidoow0HGWpUjmM7DQIWNm6KhesPRmviPrxId02O_hvAhxqdfyLnHpBNB_xhC" />
             <div
-              class="absolute inset-0 bg-gradient-to-t from-primary/80 to-transparent flex flex-col justify-end p-8 md:p-10 transition-opacity duration-500">
+              class="absolute inset-0 bg-gradient-to-t from-primary/80 to-transparent flex flex-col justify-end p-6 sm:p-8 lg:p-10 transition-opacity duration-500">
               <h3 class="font-title-lg text-title-lg text-white font-medium">
                 Shaping Futures
               </h3>
@@ -318,17 +133,16 @@
       </div>
     </section>
     <!-- Mission & Vision -->
-    <section
-      class="w-full px-margin-mobile md:px-margin-desktop max-w-7xl mx-auto py-stack-lg md:py-24 overflow-hidden">
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <section class="w-[min(100%-clamp(2rem,5vw,8rem),80rem)] mx-auto section-gap overflow-hidden">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
         <!-- Mission Card -->
         <div
-          class="bg-surface border border-outline-variant/40 rounded-[24px] p-8 md:p-12 shadow-sm hover:shadow-md transition-all duration-300 reveal-left stagger-1 group tilt-card card-shimmer gradient-border icon-hover-bounce">
+          class="bg-surface border border-outline-variant/40 rounded-[24px] p-6 sm:p-8 lg:p-12 shadow-sm hover:shadow-md transition-all duration-300 reveal-left stagger-1 group tilt-card card-shimmer gradient-border icon-hover-bounce">
           <div
-            class="w-14 h-14 rounded-full bg-surface-container-low flex items-center justify-center mb-6 transition-transform duration-300 group-hover:scale-110">
+            class="w-14 h-14 rounded-full bg-surface-container-low flex items-center justify-center mb-5 sm:mb-6 transition-transform duration-300 group-hover:scale-110">
             <span class="material-symbols-outlined text-primary text-2xl">flag</span>
           </div>
-          <h2 class="font-headline-lg text-headline-lg text-on-surface mb-4 font-semibold">
+          <h2 class="font-headline-lg text-headline-lg text-on-surface mb-3 sm:mb-4 font-semibold">
             Our Mission
           </h2>
           <p class="font-body-lg text-body-lg text-on-surface-variant">
@@ -341,12 +155,12 @@
         </div>
         <!-- Vision Card -->
         <div
-          class="bg-surface border border-outline-variant/40 rounded-[24px] p-8 md:p-12 shadow-sm hover:shadow-md transition-all duration-300 reveal-right stagger-2 group tilt-card card-shimmer gradient-border icon-hover-bounce">
+          class="bg-surface border border-outline-variant/40 rounded-[24px] p-6 sm:p-8 lg:p-12 shadow-sm hover:shadow-md transition-all duration-300 reveal-right stagger-2 group tilt-card card-shimmer gradient-border icon-hover-bounce">
           <div
-            class="w-14 h-14 rounded-full bg-secondary-fixed flex items-center justify-center mb-6 transition-transform duration-300 group-hover:scale-110">
+            class="w-14 h-14 rounded-full bg-secondary-fixed flex items-center justify-center mb-5 sm:mb-6 transition-transform duration-300 group-hover:scale-110">
             <span class="material-symbols-outlined text-secondary text-2xl">visibility</span>
           </div>
-          <h2 class="font-headline-lg text-headline-lg text-on-surface mb-4 font-semibold">
+          <h2 class="font-headline-lg text-headline-lg text-on-surface mb-3 sm:mb-4 font-semibold">
             Our Vision
           </h2>
           <p class="font-body-lg text-body-lg text-on-surface-variant">
@@ -359,8 +173,8 @@
       </div>
     </section>
     <!-- Gallery Section -->
-    <section class="w-full px-margin-mobile md:px-margin-desktop max-w-7xl mx-auto py-stack-lg md:py-24 bg-background">
-      <div class="text-center space-y-4 mb-12 reveal-blur">
+    <section class="w-[min(100%-clamp(2rem,5vw,8rem),80rem)] mx-auto section-gap-sm bg-background">
+      <div class="text-center space-y-4 mb-8 sm:mb-12 reveal-blur">
         <h2 class="font-headline-lg text-headline-lg text-primary font-semibold text-glow">
           Moments of Success &amp; Campus Life
         </h2>
@@ -369,48 +183,48 @@
           education in the heart of Japan.
         </p>
       </div>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
         <!-- Image 1 -->
         <div
-          class="group relative overflow-hidden rounded-[24px] h-[300px] shadow-sm reveal-scale cursor-pointer card-shimmer">
+          class="group relative overflow-hidden rounded-[24px] aspect-[4/3] shadow-sm reveal-scale cursor-pointer card-shimmer">
           <img alt="Japanese Scenery"
             class="w-full h-full object-cover transition-all duration-700 group-hover:scale-105"
             src="https://lh3.googleusercontent.com/aida-public/AB6AXuBj66ZDbrv07wEBYCeLgFGnQyOlTUNwfJoDGygN2GRmezcXTtYA-LO4dJm-Ze34cFbMXKrzWGIULMGtM8AfR3_jZDSqL4nqnfW7DZu6gsPxQ6NQsZYBKPuJvrqbO08eALR0MgTorLBVf7NfK5vqlxmDsnKsgKsrpw9JozGpX_rRr5V4x6KFnstaNDH-5A0_l1RyQx26bkpwSfE4ql6nm8bi1V4g1qz19xc2xSpaW_Oy9vKeTJaz45dzZyL9cCPvEOhEna8bO2SlUiI1" />
         </div>
         <!-- Image 2 -->
         <div
-          class="group relative overflow-hidden rounded-[24px] h-[300px] shadow-sm reveal-scale cursor-pointer card-shimmer">
+          class="group relative overflow-hidden rounded-[24px] aspect-[4/3] shadow-sm reveal-scale cursor-pointer card-shimmer">
           <img alt="Student Life" class="w-full h-full object-cover transition-all duration-700 group-hover:scale-105"
             src="https://lh3.googleusercontent.com/aida-public/AB6AXuAezRkclIU43KTvSCYek2ta1JhhY5w9H_cflzIEpD8uQmh9rR-zdaEZEtZLz3R2Va-5zXcRO1KsTRD2ixQu-5lgq2L7dqy5KiAqJat-5Hws3axjuk3wgXHB-7P9e3LF5BpyNHIMNw9d_044e4rr5Vd0PfMf_-l29xCDCxS-Qar5WMQFxo7Be-a2fZRYzqEHXUgMZ5lpcXGhd_M6aNHgidoow0HGWpUjmM7DQIWNm6KhesPRmviPrxId02O_hvAhxqdfyLnHpBNB_xhC" />
         </div>
         <!-- Image 3 -->
         <div
-          class="group relative overflow-hidden rounded-[24px] h-[300px] shadow-sm reveal-scale cursor-pointer card-shimmer">
+          class="group relative overflow-hidden rounded-[24px] aspect-[4/3] shadow-sm reveal-scale cursor-pointer card-shimmer">
           <img alt="Office Seminar" class="w-full h-full object-cover transition-all duration-700 group-hover:scale-105"
             src="https://lh3.googleusercontent.com/aida-public/AB6AXuBj66ZDbrv07wEBYCeLgFGnQyOlTUNwfJoDGygN2GRmezcXTtYA-LO4dJm-Ze34cFbMXKrzWGIULMGtM8AfR3_jZDSqL4nqnfW7DZu6gsPxQ6NQsZYBKPuJvrqbO08eALR0MgTorLBVf7NfK5vqlxmDsnKsgKsrpw9JozGpX_rRr5V4x6KFnstaNDH-5A0_l1RyQx26bkpwSfE4ql6nm8bi1V4g1qz19xc2xSpaW_Oy9vKeTJaz45dzZyL9cCPvEOhEna8bO2SlUiI1" />
         </div>
         <!-- Image 4 -->
         <div
-          class="group relative overflow-hidden rounded-[24px] h-[300px] shadow-sm reveal-scale cursor-pointer card-shimmer">
+          class="group relative overflow-hidden rounded-[24px] aspect-[4/3] shadow-sm reveal-scale cursor-pointer card-shimmer">
           <img alt="Cultural Exchange"
             class="w-full h-full object-cover transition-all duration-700 group-hover:scale-105"
             src="https://lh3.googleusercontent.com/aida-public/AB6AXuAezRkclIU43KTvSCYek2ta1JhhY5w9H_cflzIEpD8uQmh9rR-zdaEZEtZLz3R2Va-5zXcRO1KsTRD2ixQu-5lgq2L7dqy5KiAqJat-5Hws3axjuk3wgXHB-7P9e3LF5BpyNHIMNw9d_044e4rr5Vd0PfMf_-l29xCDCxS-Qar5WMQFxo7Be-a2fZRYzqEHXUgMZ5lpcXGhd_M6aNHgidoow0HGWpUjmM7DQIWNm6KhesPRmviPrxId02O_hvAhxqdfyLnHpBNB_xhC" />
         </div>
         <!-- Image 5 -->
         <div
-          class="group relative overflow-hidden rounded-[24px] h-[300px] shadow-sm reveal-scale cursor-pointer card-shimmer">
+          class="group relative overflow-hidden rounded-[24px] aspect-[4/3] shadow-sm reveal-scale cursor-pointer card-shimmer">
           <img alt="Student Achievement"
             class="w-full h-full object-cover transition-all duration-700 group-hover:scale-105"
             src="https://lh3.googleusercontent.com/aida-public/AB6AXuBj66ZDbrv07wEBYCeLgFGnQyOlTUNwfJoDGygN2GRmezcXTtYA-LO4dJm-Ze34cFbMXKrzWGIULMGtM8AfR3_jZDSqL4nqnfW7DZu6gsPxQ6NQsZYBKPuJvrqbO08eALR0MgTorLBVf7NfK5vqlxmDsnKsgKsrpw9JozGpX_rRr5V4x6KFnstaNDH-5A0_l1RyQx26bkpwSfE4ql6nm8bi1V4g1qz19xc2xSpaW_Oy9vKeTJaz45dzZyL9cCPvEOhEna8bO2SlUiI1" />
         </div>
         <!-- Image 6 -->
         <div
-          class="group relative overflow-hidden rounded-[24px] h-[300px] shadow-sm reveal-scale cursor-pointer card-shimmer">
+          class="group relative overflow-hidden rounded-[24px] aspect-[4/3] shadow-sm reveal-scale cursor-pointer card-shimmer">
           <img alt="Tokyo Campus" class="w-full h-full object-cover transition-all duration-700 group-hover:scale-105"
             src="https://lh3.googleusercontent.com/aida-public/AB6AXuAezRkclIU43KTvSCYek2ta1JhhY5w9H_cflzIEpD8uQmh9rR-zdaEZEtZLz3R2Va-5zXcRO1KsTRD2ixQu-5lgq2L7dqy5KiAqJat-5Hws3axjuk3wgXHB-7P9e3LF5BpyNHIMNw9d_044e4rr5Vd0PfMf_-l29xCDCxS-Qar5WMQFxo7Be-a2fZRYzqEHXUgMZ5lpcXGhd_M6aNHgidoow0HGWpUjmM7DQIWNm6KhesPRmviPrxId02O_hvAhxqdfyLnHpBNB_xhC" />
         </div>
       </div>
-      <div class="mt-12 text-center reveal stagger-4">
+      <div class="mt-8 sm:mt-12 text-center reveal stagger-4">
         <button
           class="btn-hover btn-magnetic font-label-lg text-label-lg text-primary border border-primary px-8 py-3 rounded-full hover:bg-surface-container-low transition-all duration-300">
           View Full Gallery
@@ -422,8 +236,6 @@
   <div id="site-footer"></div>
   <script src="components.js"></script>
   <script src="shared.js"></script>
-
-
 </body>
 
 </html>

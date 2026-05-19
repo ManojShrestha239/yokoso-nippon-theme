@@ -1,5 +1,4 @@
 <!doctype html>
-
 <html class="light" lang="en">
 
 <head>
@@ -10,63 +9,15 @@
     content="Explore our comprehensive services: language preparation, visa processing, academic counseling, and more for studying in Japan." />
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <link href="shared.css" rel="stylesheet" />
-  <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:wght@400;500;600;700&amp;display=swap"
+  <link href="https://fonts.googleapis.com" rel="preconnect" />
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400..700&display=swap"
     rel="stylesheet" />
   <link
-    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
     rel="stylesheet" />
+  <script src="tailwind-config.js"></script>
   <style>
-    .material-symbols-outlined {
-      font-variation-settings:
-        "FILL" 0,
-        "wght" 400,
-        "GRAD" 0,
-        "opsz" 24;
-    }
-
-    @keyframes fadeUp {
-      from {
-        opacity: 0;
-        transform: translateY(30px);
-      }
-
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    @keyframes revealIn {
-      from {
-        opacity: 0;
-        transform: translateY(40px) scale(0.95);
-      }
-
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
-    }
-
-    .animate-fade-up {
-      opacity: 0;
-      animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-
-    .reveal-on-scroll {
-      opacity: 0;
-      transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .reveal-on-scroll.visible {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-    }
-
-    .stagger-1 {
-      animation-delay: 100ms;
-    }
-
     .service-card-hover {
       transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
     }
@@ -78,169 +29,34 @@
         0 8px 10px -6px rgb(0 0 0 / 0.05);
     }
   </style>
-  <script id="tailwind-config">
-    tailwind.config = {
-      darkMode: "class",
-      theme: {
-        extend: {
-          colors: {
-            "primary-container": "#004080",
-            "surface-variant": "#e3e2e6",
-            "primary-fixed": "#d6e3ff",
-            "surface-container-low": "#f4f3f7",
-            "on-secondary-fixed": "#001a41",
-            "on-secondary": "#ffffff",
-            "outline-variant": "#c3c6d2",
-            "on-primary-fixed-variant": "#0e4686",
-            tertiary: "#003311",
-            primary: "#002a58",
-            "tertiary-container": "#004c1c",
-            "surface-bright": "#faf9fd",
-            "on-surface": "#1a1b1e",
-            secondary: "#005ac1",
-            "surface-container": "#efedf1",
-            "on-secondary-container": "#00285c",
-            "on-tertiary-fixed": "#002108",
-            "inverse-on-surface": "#f1f0f4",
-            "error-container": "#ffdad6",
-            "on-tertiary-fixed-variant": "#005320",
-            "on-primary-fixed": "#001b3d",
-            "inverse-surface": "#2f3033",
-            error: "#ba1a1a",
-            "surface-tint": "#305ea0",
-            "on-tertiary": "#ffffff",
-            "on-background": "#1a1b1e",
-            "tertiary-fixed": "#89fa9b",
-            "inverse-primary": "#a9c7ff",
-            "on-error-container": "#93000a",
-            "secondary-fixed-dim": "#adc6ff",
-            "surface-container-lowest": "#ffffff",
-            background: "#faf9fd",
-            "tertiary-fixed-dim": "#6ddd81",
-            "on-error": "#ffffff",
-            "surface-dim": "#dbd9dd",
-            "surface-container-high": "#e9e7eb",
-            "on-primary": "#ffffff",
-            "on-secondary-fixed-variant": "#004494",
-            "on-primary-container": "#83aef5",
-            outline: "#737781",
-            surface: "#faf9fd",
-            "surface-container-highest": "#e3e2e6",
-            "secondary-container": "#4d8efe",
-            "primary-fixed-dim": "#a9c7ff",
-            "on-tertiary-container": "#52c36a",
-            "secondary-fixed": "#d8e2ff",
-            "on-surface-variant": "#424750",
-          },
-          borderRadius: {
-            DEFAULT: "0.25rem",
-            lg: "0.5rem",
-            xl: "0.75rem",
-            full: "9999px",
-          },
-          spacing: {
-            "stack-md": "24px",
-            "stack-lg": "48px",
-            "margin-tablet": "32px",
-            "margin-mobile": "16px",
-            "margin-desktop": "64px",
-            base: "8px",
-            "stack-sm": "12px",
-            gutter: "24px",
-          },
-          fontFamily: {
-            "body-md": ["Roboto Flex"],
-            "label-sm": ["Roboto Flex"],
-            "display-lg": ["Roboto Flex"],
-            "label-lg": ["Roboto Flex"],
-            "headline-lg-mobile": ["Roboto Flex"],
-            "headline-lg": ["Roboto Flex"],
-            "body-lg": ["Roboto Flex"],
-            "title-lg": ["Roboto Flex"],
-          },
-          fontSize: {
-            "body-md": [
-              "14px",
-              {
-                lineHeight: "20px",
-                letterSpacing: "0.25px",
-                fontWeight: "400",
-              },
-            ],
-            "label-sm": [
-              "11px",
-              {
-                lineHeight: "16px",
-                letterSpacing: "0.5px",
-                fontWeight: "500",
-              },
-            ],
-            "display-lg": [
-              "57px",
-              {
-                lineHeight: "64px",
-                letterSpacing: "-0.25px",
-                fontWeight: "700",
-              },
-            ],
-            "label-lg": [
-              "14px",
-              {
-                lineHeight: "20px",
-                letterSpacing: "0.1px",
-                fontWeight: "500",
-              },
-            ],
-            "headline-lg-mobile": [
-              "28px",
-              { lineHeight: "36px", fontWeight: "600" },
-            ],
-            "headline-lg": [
-              "32px",
-              { lineHeight: "40px", fontWeight: "600" },
-            ],
-            "body-lg": [
-              "16px",
-              {
-                lineHeight: "24px",
-                letterSpacing: "0.5px",
-                fontWeight: "400",
-              },
-            ],
-            "title-lg": ["22px", { lineHeight: "28px", fontWeight: "500" }],
-          },
-        },
-      },
-    };
-  </script>
 </head>
 
-<body class="bg-surface text-on-background min-h-screen flex flex-col font-body-md overflow-x-hidden">
+<body class="bg-surface text-on-background min-h-screen min-h-[100dvh] flex flex-col font-body-md overflow-x-hidden">
   <!-- Header injected by components.js -->
   <div id="site-header"></div>
   <!-- Main Content -->
   <main
-    class="flex-grow w-full px-margin-mobile md:px-margin-desktop max-w-7xl mx-auto flex flex-col gap-stack-lg py-16">
+    class="flex-grow w-[min(100%-clamp(2rem,5vw,8rem),80rem)] mx-auto flex flex-col gap-[clamp(2rem,5vw,3rem)] py-8 sm:py-12 lg:py-16">
     <!-- Hero Section -->
-    <section class="text-center max-w-3xl mx-auto pt-stack-md reveal">
-      <h1 class="text-4xl md:text-5xl font-bold text-primary mb-6 reveal-blur text-shimmer">
+    <section class="text-center max-w-3xl mx-auto pt-4 sm:pt-8 reveal">
+      <h1 class="font-display-lg text-display-lg font-bold text-primary mb-4 sm:mb-6 reveal-blur text-shimmer">
         Comprehensive Guidance for Your Journey
       </h1>
-      <p class="text-lg text-on-surface-variant leading-relaxed reveal-blur stagger-1">
+      <p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed reveal-blur stagger-1">
         From mastering the language to settling into your new dorm, our
         expertly crafted services ensure every step of your transition to
         studying in Japan is seamless and successful.
       </p>
     </section>
     <!-- Services Grid -->
-    <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter" id="services-grid">
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6" id="services-grid">
       <!-- Service Card 1 -->
       <div
-        class="reveal-flip group bg-surface-container-lowest rounded-[24px] p-8 service-card-hover flex flex-col cursor-pointer tilt-card card-shimmer gradient-border icon-hover-bounce">
-        <div class="w-14 h-14 rounded-full bg-primary text-on-primary flex items-center justify-center mb-6">
-          <span class="material-symbols-outlined text-3xl">translate</span>
+        class="reveal-flip group bg-surface-container-lowest rounded-[24px] p-6 sm:p-8 service-card-hover flex flex-col cursor-pointer tilt-card card-shimmer gradient-border icon-hover-bounce">
+        <div class="w-12 sm:w-14 h-12 sm:h-14 rounded-full bg-primary text-on-primary flex items-center justify-center mb-5 sm:mb-6">
+          <span class="material-symbols-outlined text-2xl sm:text-3xl">translate</span>
         </div>
-        <h3 class="text-xl font-bold text-on-surface mb-3">
+        <h3 class="text-lg sm:text-xl font-bold text-on-surface mb-2 sm:mb-3">
           Language Preparation
         </h3>
         <p class="text-sm text-on-surface-variant leading-relaxed flex-grow">
@@ -251,11 +67,11 @@
       </div>
       <!-- Service Card 2 -->
       <div
-        class="reveal-flip group bg-surface-container-lowest rounded-[24px] p-8 service-card-hover flex flex-col cursor-pointer tilt-card card-shimmer gradient-border icon-hover-bounce">
-        <div class="w-14 h-14 rounded-full bg-secondary text-on-primary flex items-center justify-center mb-6">
-          <span class="material-symbols-outlined text-3xl">support_agent</span>
+        class="reveal-flip group bg-surface-container-lowest rounded-[24px] p-6 sm:p-8 service-card-hover flex flex-col cursor-pointer tilt-card card-shimmer gradient-border icon-hover-bounce">
+        <div class="w-12 sm:w-14 h-12 sm:h-14 rounded-full bg-secondary text-on-primary flex items-center justify-center mb-5 sm:mb-6">
+          <span class="material-symbols-outlined text-2xl sm:text-3xl">support_agent</span>
         </div>
-        <h3 class="text-xl font-bold text-on-surface mb-3">
+        <h3 class="text-lg sm:text-xl font-bold text-on-surface mb-2 sm:mb-3">
           Interview Preparation
         </h3>
         <p class="text-sm text-on-surface-variant leading-relaxed flex-grow">
@@ -265,11 +81,11 @@
       </div>
       <!-- Service Card 3 -->
       <div
-        class="reveal-flip group bg-surface-container-lowest rounded-[24px] p-8 service-card-hover flex flex-col cursor-pointer tilt-card card-shimmer gradient-border icon-hover-bounce">
-        <div class="w-14 h-14 rounded-full bg-tertiary text-on-tertiary flex items-center justify-center mb-6">
-          <span class="material-symbols-outlined text-3xl">psychology</span>
+        class="reveal-flip group bg-surface-container-lowest rounded-[24px] p-6 sm:p-8 service-card-hover flex flex-col cursor-pointer tilt-card card-shimmer gradient-border icon-hover-bounce">
+        <div class="w-12 sm:w-14 h-12 sm:h-14 rounded-full bg-tertiary text-on-tertiary flex items-center justify-center mb-5 sm:mb-6">
+          <span class="material-symbols-outlined text-2xl sm:text-3xl">psychology</span>
         </div>
-        <h3 class="text-xl font-bold text-on-surface mb-3">
+        <h3 class="text-lg sm:text-xl font-bold text-on-surface mb-2 sm:mb-3">
           Academic Counseling
         </h3>
         <p class="text-sm text-on-surface-variant leading-relaxed flex-grow">
@@ -279,11 +95,11 @@
       </div>
       <!-- Service Card 4 -->
       <div
-        class="reveal-flip group bg-surface-container-lowest rounded-[24px] p-8 service-card-hover flex flex-col cursor-pointer tilt-card card-shimmer gradient-border icon-hover-bounce">
-        <div class="w-14 h-14 rounded-full bg-primary text-on-primary flex items-center justify-center mb-6">
-          <span class="material-symbols-outlined text-3xl">description</span>
+        class="reveal-flip group bg-surface-container-lowest rounded-[24px] p-6 sm:p-8 service-card-hover flex flex-col cursor-pointer tilt-card card-shimmer gradient-border icon-hover-bounce">
+        <div class="w-12 sm:w-14 h-12 sm:h-14 rounded-full bg-primary text-on-primary flex items-center justify-center mb-5 sm:mb-6">
+          <span class="material-symbols-outlined text-2xl sm:text-3xl">description</span>
         </div>
-        <h3 class="text-xl font-bold text-on-surface mb-3">Documentation</h3>
+        <h3 class="text-lg sm:text-xl font-bold text-on-surface mb-2 sm:mb-3">Documentation</h3>
         <p class="text-sm text-on-surface-variant leading-relaxed flex-grow">
           Meticulous review and translation of academic transcripts,
           statements of purpose, and financial documents to meet strict
@@ -292,11 +108,11 @@
       </div>
       <!-- Service Card 5 -->
       <div
-        class="reveal-flip group bg-surface-container-lowest rounded-[24px] p-8 service-card-hover flex flex-col cursor-pointer tilt-card card-shimmer gradient-border icon-hover-bounce">
-        <div class="w-14 h-14 rounded-full bg-secondary text-on-primary flex items-center justify-center mb-6">
-          <span class="material-symbols-outlined text-3xl">flight_takeoff</span>
+        class="reveal-flip group bg-surface-container-lowest rounded-[24px] p-6 sm:p-8 service-card-hover flex flex-col cursor-pointer tilt-card card-shimmer gradient-border icon-hover-bounce">
+        <div class="w-12 sm:w-14 h-12 sm:h-14 rounded-full bg-secondary text-on-primary flex items-center justify-center mb-5 sm:mb-6">
+          <span class="material-symbols-outlined text-2xl sm:text-3xl">flight_takeoff</span>
         </div>
-        <h3 class="text-xl font-bold text-on-surface mb-3">
+        <h3 class="text-lg sm:text-xl font-bold text-on-surface mb-2 sm:mb-3">
           Student Visa Processing
         </h3>
         <p class="text-sm text-on-surface-variant leading-relaxed flex-grow">
@@ -306,11 +122,11 @@
       </div>
       <!-- Service Card 6 -->
       <div
-        class="reveal-flip group bg-surface-container-lowest rounded-[24px] p-8 service-card-hover flex flex-col cursor-pointer tilt-card card-shimmer gradient-border icon-hover-bounce">
-        <div class="w-14 h-14 rounded-full bg-tertiary text-on-tertiary flex items-center justify-center mb-6">
-          <span class="material-symbols-outlined text-3xl">luggage</span>
+        class="reveal-flip group bg-surface-container-lowest rounded-[24px] p-6 sm:p-8 service-card-hover flex flex-col cursor-pointer tilt-card card-shimmer gradient-border icon-hover-bounce">
+        <div class="w-12 sm:w-14 h-12 sm:h-14 rounded-full bg-tertiary text-on-tertiary flex items-center justify-center mb-5 sm:mb-6">
+          <span class="material-symbols-outlined text-2xl sm:text-3xl">luggage</span>
         </div>
-        <h3 class="text-xl font-bold text-on-surface mb-3">
+        <h3 class="text-lg sm:text-xl font-bold text-on-surface mb-2 sm:mb-3">
           Pre-departure Briefing
         </h3>
         <p class="text-sm text-on-surface-variant leading-relaxed flex-grow">
@@ -320,7 +136,7 @@
       </div>
     </section>
     <!-- CTA Section -->
-    <section class="reveal relative rounded-[24px] overflow-hidden mt-24"
+    <section class="reveal relative rounded-[24px] overflow-hidden mt-8 sm:mt-12 lg:mt-16"
       id="cta-section" style="
           background-image: url(&quot;https://lh3.googleusercontent.com/aida-public/AB6AXuBc_oOlJ71AmygFyNQOwS7215f5CiqU3xrADAl-FCBgM8skN2YcnrUS4SVJsfvoVvbQ6fzBR__w6JDlcoq-4xrupPERjUzKq5uOKlQMjtIApzFlFzoae0AkYBN4dGNNeqm_CrzPqqQo8ZANNd3FuGyCPZ4_aVrm9eswjSqHQa-X0ohI1_j5kXbmQF3a0pQ1em7604_Og-P8Q17eCNH2unbLJgnJcVeuIMDjZjnTPu_WmkIoJbFCijXMlH-57MhOIPiGGoNN7qhu0VSe&quot;);
           background-size: cover;
@@ -328,20 +144,20 @@
         ">
       <div class="absolute inset-0 bg-primary/90 transition-colors duration-700"></div>
       <div
-        class="relative z-10 px-margin-mobile md:px-margin-desktop py-20 text-center flex flex-col items-center justify-center h-full">
-        <h2 class="text-3xl md:text-4xl font-bold text-on-primary mb-6 reveal-blur text-glow">
+        class="relative z-10 px-6 sm:px-8 lg:px-12 py-12 sm:py-16 lg:py-20 text-center flex flex-col items-center justify-center h-full">
+        <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-on-primary mb-4 sm:mb-6 reveal-blur text-glow max-w-3xl">
           Ready to Begin Your Educational Adventure?
         </h2>
-        <p class="text-lg text-primary-fixed-dim max-w-2xl mb-10 reveal-blur stagger-1">
+        <p class="text-base sm:text-lg text-primary-fixed-dim max-w-2xl mb-8 sm:mb-10 reveal-blur stagger-1">
           Let our experienced consultants architect your pathway to Japan's
           top universities. The first consultation is entirely free.
         </p>
-        <button
-          class="group font-bold bg-surface-container-lowest text-primary rounded-full px-8 py-4 shadow-sm hover:shadow-md hover:-translate-y-0.5 active:translate-y-0 transition-all duration-300 flex items-center gap-2 btn-magnetic btn-hover reveal stagger-2">
+        <a href="contact_faq_modern.html"
+          class="group font-bold bg-surface-container-lowest text-primary rounded-full px-6 sm:px-8 py-3 sm:py-4 shadow-sm hover:shadow-md hover:-translate-y-0.5 active:translate-y-0 transition-all duration-300 flex items-center gap-2 btn-magnetic btn-hover reveal stagger-2">
           Start Your Application
           <span
             class="material-symbols-outlined text-[20px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
-        </button>
+        </a>
       </div>
     </section>
   </main>
@@ -349,8 +165,6 @@
   <div id="site-footer"></div>
   <script src="components.js"></script>
   <script src="shared.js"></script>
-
-
 </body>
 
 </html>

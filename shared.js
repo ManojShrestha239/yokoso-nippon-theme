@@ -3,6 +3,9 @@
    Complete Animation Engine
    ============================================ */
 
+const isTouchDevice = window.matchMedia("(hover: none)").matches;
+const isMobile = window.innerWidth <= 768;
+
 document.addEventListener("DOMContentLoaded", () => {
   // ============================================
   // 1. PRELOADER
@@ -50,7 +53,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // 3. PARALLAX SCROLLING
   // ============================================
   const parallaxEls = document.querySelectorAll("[data-parallax]");
-  if (parallaxEls.length) {
+  if (parallaxEls.length && !isMobile) {
     let ticking = false;
     window.addEventListener("scroll", () => {
       if (!ticking) {
@@ -72,7 +75,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // ============================================
   // 4. MOUSE-FOLLOW CURSOR
   // ============================================
-  if (window.innerWidth > 768) {
+  if (window.innerWidth > 768 && !isTouchDevice) {
     const cursor = document.createElement("div");
     cursor.className = "custom-cursor";
     const dot = document.createElement("div");
@@ -126,7 +129,8 @@ document.addEventListener("DOMContentLoaded", () => {
   // ============================================
   // 6. 3D TILT CARD EFFECT
   // ============================================
-  document.querySelectorAll(".tilt-card").forEach((card) => {
+  if (!isTouchDevice) {
+    document.querySelectorAll(".tilt-card").forEach((card) => {
     card.addEventListener("mousemove", (e) => {
       const rect = card.getBoundingClientRect();
       const x = e.clientX - rect.left;
@@ -140,7 +144,8 @@ document.addEventListener("DOMContentLoaded", () => {
     card.addEventListener("mouseleave", () => {
       card.style.transform = "perspective(1000px) rotateX(0) rotateY(0) scale3d(1,1,1)";
     });
-  });
+    });
+  }
 
   // ============================================
   // 7. MAGNETIC BUTTON EFFECT
@@ -225,7 +230,7 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     }
 
-    const particleCount = Math.min(60, Math.floor(window.innerWidth / 25));
+    const particleCount = isMobile ? 20 : Math.min(60, Math.floor(window.innerWidth / 25));
     for (let i = 0; i < particleCount; i++) particles.push(new Particle());
 
     function drawLines() {

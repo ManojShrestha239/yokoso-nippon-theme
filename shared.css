@@ -1,8 +1,57 @@
 /* ============================================
    YOKOSO NIPPON - Shared Styles + Animation System
+   Production-Grade Responsive Architecture
    ============================================ */
 
-/* Material Symbols Base */
+/* ============================================
+   0. RESPONSIVE FOUNDATION
+   Mobile-first reset & fluid globals
+   ============================================ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  overflow-x: hidden;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+/* Fluid container — replaces hardcoded max-w-7xl px combos */
+.container-fluid {
+  width: min(100% - clamp(2rem, 5vw, 8rem), 80rem);
+  margin-inline: auto;
+}
+
+/* Responsive images by default */
+img, video, svg {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Touch-friendly minimum tap targets */
+button, a, input, select, textarea {
+  min-height: 44px;
+}
+
+input, select, textarea {
+  min-height: auto;
+  font-size: max(16px, 1em); /* Prevents iOS zoom on focus */
+}
+
+/* ============================================
+   Material Symbols Base
+   ============================================ */
 .material-symbols-outlined {
   font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
 }
@@ -34,13 +83,13 @@
 }
 
 .preloader-logo {
-  width: 64px;
-  height: 64px;
+  width: clamp(48px, 8vw, 64px);
+  height: clamp(48px, 8vw, 64px);
   animation: preloaderPulse 1.2s ease-in-out infinite;
 }
 
 .preloader-bar {
-  width: 120px;
+  width: clamp(80px, 15vw, 120px);
   height: 3px;
   background: #e3e2e6;
   border-radius: 4px;
@@ -214,8 +263,16 @@
   will-change: transform;
 }
 
+/* Disable parallax on mobile — saves GPU */
+@media (max-width: 768px) {
+  [data-parallax] {
+    transform: none !important;
+    will-change: auto;
+  }
+}
+
 /* ============================================
-   5. MOUSE-FOLLOW CURSOR
+   5. MOUSE-FOLLOW CURSOR (Desktop only)
    ============================================ */
 .custom-cursor {
   position: fixed;
@@ -251,7 +308,7 @@
   mix-blend-mode: difference;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 768px), (hover: none) {
   .custom-cursor, .custom-cursor-dot { display: none !important; }
 }
 
@@ -353,7 +410,7 @@
 }
 
 /* ============================================
-   9. 3D CARD TILT
+   9. 3D CARD TILT (Desktop only)
    ============================================ */
 .tilt-card {
   transform-style: preserve-3d;
@@ -370,8 +427,19 @@
   transition: transform 0.3s;
 }
 
+/* Disable tilt on touch devices */
+@media (hover: none) {
+  .tilt-card {
+    transform-style: flat;
+    perspective: none;
+  }
+  .tilt-card .tilt-inner {
+    transform: none;
+  }
+}
+
 /* ============================================
-   10. MORPHING SVG
+   10. MORPHING SVG / FLOATING BLOBS
    ============================================ */
 .morph-blob {
   animation: morphBlob 8s ease-in-out infinite;
@@ -392,6 +460,14 @@
   opacity: 0.15;
   animation: floatBlob 12s ease-in-out infinite;
   pointer-events: none;
+}
+
+/* Reduce blob size on mobile */
+@media (max-width: 768px) {
+  .float-blob {
+    opacity: 0.08;
+    filter: blur(40px);
+  }
 }
 
 @keyframes floatBlob {
@@ -431,6 +507,7 @@
   background: radial-gradient(circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(255,255,255,0.15), transparent 60%);
   opacity: 0;
   transition: opacity 0.3s;
+  pointer-events: none;
 }
 
 .btn-hover:hover::after { opacity: 1; }
@@ -594,11 +671,6 @@
 .shadow-hover-lg { box-shadow: 0px 8px 30px rgba(0, 0, 0, 0.08); }
 
 /* ============================================
-   SMOOTH SCROLL
-   ============================================ */
-html { scroll-behavior: smooth; }
-
-/* ============================================
    IMAGE LAZY LOAD FADE
    ============================================ */
 img[loading="lazy"] {
@@ -699,9 +771,36 @@ img[loading="lazy"].loaded, img.loaded { opacity: 1; }
   content: "";
   position: absolute;
   bottom: -1px; left: 0;
-  width: 100%; height: 60px;
+  width: 100%; height: clamp(30px, 5vw, 60px);
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60'%3E%3Cpath fill='%23faf9fd' d='M0,30 C360,60 720,0 1080,30 C1260,45 1380,40 1440,30 L1440,60 L0,60 Z'/%3E%3C/svg%3E") no-repeat center;
   background-size: cover;
+}
+
+/* ============================================
+   RESPONSIVE SECTION SPACING
+   Fluid vertical rhythm
+   ============================================ */
+.section-gap {
+  padding-block: clamp(3rem, 6vw, 6rem);
+}
+
+.section-gap-sm {
+  padding-block: clamp(2rem, 4vw, 4rem);
+}
+
+/* ============================================
+   RESPONSIVE GRID UTILITIES
+   ============================================ */
+.auto-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: clamp(1rem, 2.5vw, 1.5rem);
+}
+
+.auto-grid-lg {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: clamp(1rem, 2.5vw, 1.5rem);
 }
 
 /* ============================================
