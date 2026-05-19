@@ -129,9 +129,34 @@ function renderFooter() {
 }
 
 // ============================================
+// GLOBAL ANIMATION ELEMENTS
+// ============================================
+function renderGlobalElements() {
+  return `
+  <!-- Preloader -->
+  <div id="preloader">
+    <img class="preloader-logo" src="${LOGO_URL}" alt="Loading..." />
+    <div class="preloader-bar"></div>
+  </div>
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress"></div>
+  <!-- Page Transition Overlay -->
+  <div class="page-transition-overlay"></div>
+  <!-- Particle Background -->
+  <canvas id="particles-canvas"></canvas>
+  <!-- Decorative Floating Blobs -->
+  <div class="float-blob" style="width:300px;height:300px;background:#002a58;top:10%;left:-5%;animation-delay:0s;"></div>
+  <div class="float-blob" style="width:250px;height:250px;background:#005ac1;top:60%;right:-5%;animation-delay:-4s;"></div>
+  <div class="float-blob" style="width:200px;height:200px;background:#a9c7ff;top:30%;right:20%;animation-delay:-8s;"></div>`;
+}
+
+// ============================================
 // INJECTION LOGIC
 // ============================================
 document.addEventListener("DOMContentLoaded", () => {
+  // Inject global animation elements at start of body
+  document.body.insertAdjacentHTML("afterbegin", renderGlobalElements());
+
   // Inject header
   const headerSlot = document.getElementById("site-header");
   if (headerSlot) {
