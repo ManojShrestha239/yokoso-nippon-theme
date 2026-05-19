@@ -1,0 +1,168 @@
+/* ============================================
+   YOKOSO NIPPON - Shared Header & Footer
+   Ensures 100% consistent navigation across
+   all pages. Single source of truth.
+   ============================================ */
+
+const LOGO_URL = "https://lh3.googleusercontent.com/aida-public/AB6AXuCkp-J2BtMd7_6P3WR-bGi8M8JyoxspxVx-yNQVNRKTXBzVVXDDr5PDkMLeZKVx1KKvEa6gvyjErTnZdxi73nT3stsuY9n_8Dv6ZP0fP4q9WKROKsNwdDioxzgbSvjIjP2XScYaPLtpTgKuqz_Ft3h0ua3c2DsnTY6C3bY_LY0YNnDSnRN0gyzgdemj-5UpEEKxiiuXWN0bexdCC8mTxhP3urxa2XrqSGsJvB8UVQ38bwTk-UgNXkxW--niH9QKYeJngG51wLTGW13h";
+
+const NAV_ITEMS = [
+  { label: "Home", href: "index.html" },
+  { label: "Study Hub", href: "study_in_japan.html" },
+  { label: "Services", href: "our_service.html" },
+  { label: "About Us", href: "about_us.html" },
+];
+
+// Detect active page from current URL
+function getActivePage() {
+  const path = window.location.pathname;
+  const file = path.substring(path.lastIndexOf("/") + 1) || "index.html";
+  return file;
+}
+
+// ============================================
+// HEADER COMPONENT
+// ============================================
+function renderHeader() {
+  const activePage = getActivePage();
+
+  const navLinks = NAV_ITEMS.map((item) => {
+    const isActive = activePage === item.href;
+    return isActive
+      ? `<a class="nav-link active text-primary font-bold pb-1 font-label-lg text-label-lg" href="${item.href}">${item.label}</a>`
+      : `<a class="nav-link text-on-surface-variant hover:text-primary transition-colors duration-300 font-label-lg text-label-lg px-2 py-2" href="${item.href}">${item.label}</a>`;
+  }).join("\n");
+
+  const isContactActive = activePage === "contact_faq_modern.html";
+
+  const mobileNavLinks = NAV_ITEMS.map((item) => {
+    const isActive = activePage === item.href;
+    return isActive
+      ? `<a class="px-4 py-3 rounded-xl text-primary font-bold bg-primary/5 font-label-lg text-label-lg" href="${item.href}">${item.label}</a>`
+      : `<a class="px-4 py-3 rounded-xl text-on-surface-variant hover:text-primary hover:bg-primary/5 transition-all font-label-lg text-label-lg" href="${item.href}">${item.label}</a>`;
+  }).join("\n");
+
+  const contactMobileActive = isContactActive
+    ? `<a class="px-4 py-3 rounded-xl text-primary font-bold bg-primary/5 font-label-lg text-label-lg" href="contact_faq_modern.html">Contact & FAQ</a>`
+    : `<a class="px-4 py-3 rounded-xl text-on-surface-variant hover:text-primary hover:bg-primary/5 transition-all font-label-lg text-label-lg" href="contact_faq_modern.html">Contact & FAQ</a>`;
+
+  return `
+  <!-- Mobile Overlay -->
+  <div id="mobile-overlay" class="mobile-overlay fixed inset-0 bg-black/40 z-[60] backdrop-blur-sm"></div>
+  <!-- Mobile Menu Drawer -->
+  <div id="mobile-menu" class="mobile-menu fixed top-0 right-0 w-[280px] h-full bg-white z-[70] shadow-2xl flex flex-col p-6">
+    <div class="flex justify-between items-center mb-8">
+      <span class="font-title-lg text-primary font-bold">Menu</span>
+      <button id="mobile-menu-close" class="p-2 rounded-full hover:bg-surface-container-low transition-colors">
+        <span class="material-symbols-outlined text-on-surface">close</span>
+      </button>
+    </div>
+    <nav class="flex flex-col gap-2">
+      ${mobileNavLinks}
+      ${contactMobileActive}
+    </nav>
+    <div class="mt-auto flex flex-col gap-3">
+      <a href="contact_faq_modern.html" class="btn-hover text-center font-label-lg text-label-lg font-medium rounded-full border border-primary text-primary px-6 py-2.5">Contact</a>
+      <a href="contact_faq_modern.html" class="btn-hover text-center font-label-lg text-label-lg font-medium px-6 py-2.5 rounded-full bg-primary text-white shadow-sm">Apply Now</a>
+    </div>
+  </div>
+  <!-- Header -->
+  <header class="bg-white/80 backdrop-blur-md sticky top-0 z-50 transition-all duration-300 border-b border-outline-variant/20">
+    <div class="flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop max-w-7xl mx-auto py-4">
+      <a href="index.html" class="flex items-center gap-3 hover:opacity-80 transition-opacity">
+        <img alt="Yokoso Nippon Logo" class="h-12 w-auto object-contain" loading="eager" src="${LOGO_URL}" />
+      </a>
+      <nav class="hidden md:flex items-center space-x-8">
+        ${navLinks}
+      </nav>
+      <div class="flex items-center space-x-4">
+        <a href="contact_faq_modern.html" class="hidden md:inline-flex items-center justify-center font-label-lg text-label-lg font-medium rounded-full border border-primary text-primary hover:bg-primary/5 transition-colors px-6 py-2.5 btn-hover">Contact</a>
+        <a href="contact_faq_modern.html" class="hidden md:inline-flex items-center justify-center font-label-lg text-label-lg font-medium px-6 py-2.5 rounded-full bg-[#002366] text-white hover:bg-primary/90 transition-colors shadow-sm btn-hover">Apply Now</a>
+        <button id="mobile-menu-btn" class="md:hidden p-2 rounded-full hover:bg-surface-container-low transition-colors">
+          <span class="material-symbols-outlined text-on-surface">menu</span>
+        </button>
+      </div>
+    </div>
+  </header>`;
+}
+
+// ============================================
+// FOOTER COMPONENT
+// ============================================
+function renderFooter() {
+  return `
+  <footer class="reveal bg-[#f8f9fa] border-t border-outline-variant/30 mt-auto py-16 md:py-24">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-12 w-full px-margin-mobile md:px-margin-desktop max-w-7xl mx-auto">
+      <!-- Brand Column -->
+      <div class="col-span-1 md:col-span-4 flex flex-col gap-6 reveal-left">
+        <img alt="Yokoso Nippon Logo" class="h-16 w-auto object-contain self-start" loading="lazy" src="${LOGO_URL}" />
+        <div class="font-title-lg text-title-lg font-bold text-primary">Yokoso Nippon Educational Consultancy Pvt. Ltd.</div>
+        <p class="font-body-md text-body-md text-on-surface-variant text-[#424750] leading-relaxed">Empowering Nepali Students for Excellence in Japan.</p>
+      </div>
+      <!-- Contact Info Column -->
+      <div class="col-span-1 md:col-span-4 flex flex-col gap-4 pt-2 md:pt-20 reveal stagger-2">
+        <h4 class="font-label-lg text-label-lg font-bold text-primary mb-2 uppercase tracking-wider">Contact Us</h4>
+        <div class="flex flex-col gap-3 font-body-md text-on-surface-variant">
+          <div class="flex items-center gap-3"><span class="material-symbols-outlined text-primary text-sm opacity-80">location_on</span><span>Khairahani-8, Parsa, Chitwan</span></div>
+          <div class="flex items-center gap-3"><span class="material-symbols-outlined text-primary text-sm opacity-80">mail</span><a class="hover:text-primary transition-colors" href="mailto:nipponparsaedu@gmail.com">nipponparsaedu@gmail.com</a></div>
+          <div class="flex items-center gap-3"><span class="material-symbols-outlined text-primary text-sm opacity-80">smartphone</span><span>9749828725</span></div>
+          <div class="flex items-center gap-3"><span class="material-symbols-outlined text-primary text-sm opacity-80">call</span><span>056494410</span></div>
+        </div>
+      </div>
+      <!-- Links Column -->
+      <div class="col-span-1 md:col-span-4 flex flex-col gap-4 pt-2 md:pt-20 md:items-end text-left md:text-right reveal-right stagger-3">
+        <h4 class="font-label-lg text-label-lg font-bold text-primary mb-2 uppercase tracking-wider md:hidden">Quick Links</h4>
+        <nav class="flex flex-col gap-4">
+          <a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-all duration-300 opacity-80 hover:opacity-100" href="index.html">Home</a>
+          <a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-all duration-300 opacity-80 hover:opacity-100" href="study_in_japan.html">Study Hub</a>
+          <a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-all duration-300 opacity-80 hover:opacity-100" href="our_service.html">Services</a>
+          <a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-all duration-300 opacity-80 hover:opacity-100" href="about_us.html">About Us</a>
+          <a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-all duration-300 opacity-80 hover:opacity-100" href="contact_faq_modern.html">Contact & FAQ</a>
+        </nav>
+      </div>
+      <!-- Copyright -->
+      <div class="col-span-1 md:col-span-12 mt-12 pt-8 border-t border-outline-variant/20 flex justify-center md:justify-between flex-wrap gap-4 items-center">
+        <p class="font-body-md text-body-md text-on-surface-variant/70 text-[#424750]">© <span class="copyright-year">2025</span> Yokoso Nippon Educational Consultancy Pvt. Ltd. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>`;
+}
+
+// ============================================
+// INJECTION LOGIC
+// ============================================
+document.addEventListener("DOMContentLoaded", () => {
+  // Inject header
+  const headerSlot = document.getElementById("site-header");
+  if (headerSlot) {
+    headerSlot.outerHTML = renderHeader();
+  }
+
+  // Inject footer
+  const footerSlot = document.getElementById("site-footer");
+  if (footerSlot) {
+    footerSlot.outerHTML = renderFooter();
+  }
+
+  // Re-init mobile menu handlers after injection
+  const menuBtn = document.getElementById("mobile-menu-btn");
+  const closeBtn = document.getElementById("mobile-menu-close");
+  const mobileMenu = document.getElementById("mobile-menu");
+  const mobileOverlay = document.getElementById("mobile-overlay");
+
+  function openMenu() {
+    if (mobileMenu) mobileMenu.classList.add("open");
+    if (mobileOverlay) mobileOverlay.classList.add("open");
+    document.body.style.overflow = "hidden";
+  }
+  function closeMenu() {
+    if (mobileMenu) mobileMenu.classList.remove("open");
+    if (mobileOverlay) mobileOverlay.classList.remove("open");
+    document.body.style.overflow = "";
+  }
+
+  if (menuBtn) menuBtn.addEventListener("click", openMenu);
+  if (closeBtn) closeBtn.addEventListener("click", closeMenu);
+  if (mobileOverlay) mobileOverlay.addEventListener("click", closeMenu);
+  document.querySelectorAll("#mobile-menu a").forEach((l) => l.addEventListener("click", closeMenu));
+});
